@@ -144,15 +144,23 @@ class AptosRewardsClient:
         return self.view_u64("get_reward_pool", [self.admin_address])
 
     def get_distribution_events(self, limit: int = 20) -> List[Dict[str, Any]]:
-        path = (
+        primary_path = (
+            f"/accounts/{self.admin_address}/events/"
+            f"{self.module_address}::daily_rewards::RewardsState/daily_reward_distributed"
+            f"?limit={limit}"
+        )
+        legacy_path = (
             f"/accounts/{self.admin_address}/events/"
             f"{self.module_address}::{self.module_name}::AppState/daily_reward_distributed"
             f"?limit={limit}"
         )
         try:
-            response = requests.get(f"{self.node_url}{path}", timeout=12)
+            response = requests.get(f"{self.node_url}{primary_path}", timeout=12)
             if not response.ok:
-                return []
+                # Backward-compatible fallback if an older module layout is deployed.
+                response = requests.get(f"{self.node_url}{legacy_path}", timeout=12)
+                if not response.ok:
+                    return []
             data = response.json()
             return data if isinstance(data, list) else []
         except requests.RequestException:
