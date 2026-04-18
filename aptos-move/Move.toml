@@ -1,0 +1,9 @@
+[package]
+name = "recycle_me"
+version = "1.0.0"
+
+[addresses]
+recycle_me = "0xCAFE"
+
+[dependencies]
+AptosFramework = { git = "https://github.com/aptos-labs/aptos-core.git", subdir = "aptos-move/framework/aptos-framework", rev = "main" }
