@@ -124,9 +124,9 @@ const WebGLBackground: React.FC = () => {
     scene.add(ethereum);
     cryptoSymbols.push(ethereum);
     
-    // Aptos marker (bright green to stand out)
-    const aptosGeometry = new THREE.IcosahedronGeometry(0.3, 0);
-    const aptosMaterial = new THREE.MeshStandardMaterial({
+    // Stellar marker (bright green to stand out)
+    const stellarGeometry = new THREE.IcosahedronGeometry(0.3, 0);
+    const stellarMaterial = new THREE.MeshStandardMaterial({
       color: 0x4ade80, // Light bright green
       metalness: 0.8,
       roughness: 0.1,
@@ -134,9 +134,9 @@ const WebGLBackground: React.FC = () => {
       emissiveIntensity: 0.5
     });
     
-    const aptosMarker = new THREE.Mesh(aptosGeometry, aptosMaterial);
-    aptosMarker.scale.set(0.6, 0.6, 0.6);
-    scene.add(aptosMarker);
+    const stellarMarker = new THREE.Mesh(stellarGeometry, stellarMaterial);
+    stellarMarker.scale.set(0.6, 0.6, 0.6);
+    scene.add(stellarMarker);
     
     // Set camera position
     camera.position.z = 5;
@@ -181,16 +181,16 @@ const WebGLBackground: React.FC = () => {
         symbol.position.y += Math.sin(Date.now() * 0.001 + i) * 0.002;
       });
       
-      // Update Aptos marker position with lag effect (follows cursor)
+      // Update Stellar marker position with lag effect (follows cursor)
       targetX = mouseX * 3; 
       targetY = mouseY * 2;
       
-      aptosMarker.position.x += (targetX - aptosMarker.position.x) * 0.05;
-      aptosMarker.position.y += (targetY - aptosMarker.position.y) * 0.05;
+      stellarMarker.position.x += (targetX - stellarMarker.position.x) * 0.05;
+      stellarMarker.position.y += (targetY - stellarMarker.position.y) * 0.05;
       
-      // Rotate Aptos marker
-      aptosMarker.rotation.x += 0.02;
-      aptosMarker.rotation.y += 0.02;
+      // Rotate Stellar marker
+      stellarMarker.rotation.x += 0.02;
+      stellarMarker.rotation.y += 0.02;
       
       // Update connections (simulate blockchain transactions)
       connections.rotation.y = particlesMesh.rotation.y;

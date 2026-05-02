@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import WebGLBackground from './WebGLBackground';
-import { connectAptosWallet, detectAptosWallets } from '../lib/aptos';
+import { connectStellarWallet, detectStellarWallets } from '../lib/stellar';
 
 interface LoginProps {
   setIsConnected: (value: boolean) => void;
@@ -14,18 +14,18 @@ const Login: React.FC<LoginProps> = ({ setIsConnected, setWallet }) => {
   const [message, setMessage] = useState('');
 
   useEffect(() => {
-    setWalletOptions(detectAptosWallets());
+    setWalletOptions(detectStellarWallets());
   }, []);
 
-  const connectWallet = async (walletName: 'petra' | 'martian') => {
+  const connectWallet = async () => {
     try {
-      const walletAddress = await connectAptosWallet(walletName);
+      const walletAddress = await connectStellarWallet();
       setWallet(walletAddress);
       setIsConnected(true);
-      setMessage(`Connected with ${walletName === 'petra' ? 'Petra' : 'Martian'} on Aptos.`);
+      setMessage(`Connected with Freighter on Stellar.`);
     } catch (err) {
       console.error('Wallet connection failed:', err);
-      setMessage('Could not connect Aptos wallet.');
+      setMessage('Could not connect Stellar wallet.');
     }
   };
 
@@ -69,48 +69,34 @@ const Login: React.FC<LoginProps> = ({ setIsConnected, setWallet }) => {
       <WebGLBackground />
       <div className="min-h-screen flex items-center justify-center">
         <div className="bg-zinc-900/80 backdrop-blur-md p-8 rounded-xl shadow-lg text-center z-10 w-full max-w-md space-y-4">
-          <h1 className="text-3xl font-bold text-white">recycle-me</h1>
-          <p className="text-gray-300 mb-2">Earn Aptos rewards for sustainable actions</p>
+          <h1 className="text-3xl font-bold text-white">memory foam</h1>
+          <p className="text-gray-300 mb-2">Adaptive on-chain memory on Stellar Soroban</p>
 
           {walletOptions.length > 0 ? (
             <div className="space-y-2">
-              {walletOptions.includes('petra') && (
+              {walletOptions.includes('freighter') && (
                 <button
-                  onClick={() => connectWallet('petra')}
+                  onClick={() => connectWallet()}
                   className="w-full bg-green-500 text-white px-6 py-3 rounded-md hover:bg-green-600 transition"
                 >
-                  Connect Petra Wallet
+                  Connect Freighter Wallet
                 </button>
               )}
-              {walletOptions.includes('martian') && (
-                <button
-                  onClick={() => connectWallet('martian')}
-                  className="w-full bg-emerald-600 text-white px-6 py-3 rounded-md hover:bg-emerald-700 transition"
-                >
-                  Connect Martian Wallet
-                </button>
-              )}
+              
             </div>
           ) : (
             <div className="text-red-400 font-medium space-y-2">
-              <p>No Aptos wallet detected</p>
+              <p>No Stellar wallet detected</p>
               <div className="flex gap-2 justify-center">
                 <a
-                  href="https://petra.app/"
+                  href="https://www.freighter.app/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition"
                 >
-                  Install Petra
+                  Install Freighter
                 </a>
-                <a
-                  href="https://martianwallet.xyz/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block bg-emerald-700 text-white px-4 py-2 rounded-md hover:bg-emerald-800 transition"
-                >
-                  Install Martian
-                </a>
+
               </div>
             </div>
           )}
