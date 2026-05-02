@@ -18,11 +18,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'recycle-me',
+      title: 'memory foam',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
       ),
-      home: const MyHomePage(title: 'recycle-me'),
+      home: const MyHomePage(title: 'memory foam'),
     );
   }
 }
